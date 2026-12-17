@@ -1,0 +1,10 @@
+services:
+  bot:
+    image: ghcr.io/amazingcodera/pingbot:latest
+    build: .
+    restart: unless-stopped
+    volumes:
+      - pingbot-data:/data
+
+volumes:
+  pingbot-data:

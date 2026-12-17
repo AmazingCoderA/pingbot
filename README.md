@@ -151,6 +151,45 @@ Recommended setup: **public chatmail address + bot on a small VPS or Raspberry
 Pi**. Self-host the relay only if you specifically want your own domain and full
 control.
 
+A bot-only box is tiny: 1 vCPU / 256–512 MB / a few GB disk is enough for this
+project. A 50–150 ₽/month VPS is normally plenty; the €3–5 figure above is for a
+**public relay**, not for running the bot. A public chatmail account itself is
+free.
+
+## Docker
+
+The image is published to GitHub Container Registry:
+
+```bash
+docker pull ghcr.io/amazingcodera/pingbot:latest
+```
+
+With the included `docker-compose.yml`:
+
+```bash
+# 1. Create the bot account once; the volume keeps it.
+docker compose run --rm bot init "DCACCOUNT:nine.testrun.org"
+
+# 2. Run it in the background.
+docker compose up -d
+docker compose logs -f
+```
+
+No ports need to be published. State lives in the `pingbot-data` volume. To use
+an existing mailbox:
+
+```bash
+docker compose run --rm bot init bot@example.org "mail-password"
+```
+
+The published image is **linux/amd64**. On a Raspberry Pi (arm64) build it
+locally — the `deltachat-rpc-server` wheels include aarch64/armv7:
+
+```bash
+docker build -t ghcr.io/amazingcodera/pingbot:latest .
+docker compose up -d
+```
+
 
 ## Deploy
 
