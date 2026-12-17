@@ -1,11 +1,12 @@
-# PingDesk Bot
+# PingDesk Bot — a Delta Chat bot
 
 [![CI](https://github.com/AmazingCoderA/pingbot/actions/workflows/ci.yml/badge.svg)](https://github.com/AmazingCoderA/pingbot/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square)](https://www.python.org/)
 [![license](https://img.shields.io/github/license/AmazingCoderA/pingbot?style=flat-square)](LICENSE)
 
-A small **Delta Chat bot** that pings the Delta Chat relay, Google, GitHub and any
-site you add, then posts a compact report into the chat.
+**PingDesk Bot is a bot for [Delta Chat](https://delta.chat).** It pings the Delta
+Chat relay, Google, GitHub and any site you add, then posts a compact report into
+the chat.
 
 It is a standalone example: standard-library probes in `pinger.py`, the Delta Chat
 wiring in `bot.py`, and no database beyond a JSON file.
@@ -152,9 +153,10 @@ Pi**. Self-host the relay only if you specifically want your own domain and full
 control.
 
 A bot-only box is tiny: 1 vCPU / 256–512 MB / a few GB disk is enough for this
-project. A 50–150 ₽/month VPS is normally plenty; the €3–5 figure above is for a
-**public relay**, not for running the bot. A public chatmail account itself is
-free.
+project. A real Russian VPS starts at **219–299 ₽/month** (Dec 2026); a
+**50 ₽/month VPS does not exist** — those offers are shared hosting, first-month
+promos, or yearly foreign deals. See [HOSTING.md](HOSTING.md) for verified plans
+and a 512 MB note.
 
 ## Docker
 
