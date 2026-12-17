@@ -158,6 +158,27 @@ project. A real VPS with a permanent IPv4 starts at **~221–299 ₽/month**
 a permanent IPv4, and 50 ₽ offers are shared hosting or first-month promos. See
 [HOSTING.md](HOSTING.md) for verified plans and a 512 MB note.
 
+## Fly.io — no VPS at all
+
+If you don't want to manage a server, Fly.io runs the same public Docker image as
+a single always-on Machine with a volume. A 512 MB Machine + 1 GB volume costs
+about **$3.86–4.47/month**, which is covered by the Free plan's **$5 monthly
+credit** (card required). See [HOSTING.md](HOSTING.md) for the exact steps.
+
+The included [`fly.toml`](fly.toml) is ready; change the global `app` name, then:
+
+```bash
+fly auth login
+fly apps create pingdesk-bot-1234
+fly volumes create pingbot_data --region fra --size 1 --app pingdesk-bot-1234
+fly machine run --rm --app pingdesk-bot-1234 --region fra \
+  --volume pingbot_data:/data \
+  ghcr.io/amazingcodera/pingbot:latest init "DCACCOUNT:<reachable-relay>"
+fly deploy --app pingdesk-bot-1234
+```
+
+`/data` keeps the account and targets. No ports are exposed.
+
 ## Docker
 
 The image is published to GitHub Container Registry:
@@ -224,6 +245,8 @@ deploy. `python bot.py export backup/` makes a backup.
 bot.py           command handlers, per-chat JSON store, Delta Chat wiring
 pinger.py        validation, probes, statistics, report formatting
 simulate.py      scripted chat transcript + HTML preview (real probes)
+Dockerfile       image used by compose and Fly.io
+fly.toml         ready-made Fly.io worker config (512 MB + volume)
 requirements.txt
 docs/            generated chat preview
 ```

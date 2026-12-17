@@ -1,0 +1,21 @@
+app = "pingdesk-bot"
+primary_region = "fra"
+
+kill_signal = "SIGTERM"
+kill_timeout = 30
+swap_size_mb = 512
+
+[build]
+  image = "ghcr.io/amazingcodera/pingbot:latest"
+
+[[mounts]]
+  source = "pingbot_data"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  cpus = 1
+
+[processes]
+  app = "serve"

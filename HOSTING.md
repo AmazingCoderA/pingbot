@@ -5,10 +5,28 @@ Russia/Germany. They change often — verify before paying.
 
 ## The honest answer about 50 ₽/month
 
-I could not find a real **VPS** for 50 ₽/month. The realistic minimum with a
-permanent IPv4 is about **221–299 ₽/month**. RUVDS advertises “from 149 ₽”, but
-its IPv4 address is free only for the first month — after that you land near
-219–299 ₽. A 50 ₽ VPS is not a thing in Dec 2026.
+If by “50 ₽” you mean **container hosting, not a VPS**, there is one genuinely
+cheap option: **Fly.io**. It runs the published Docker image, needs no VPS, and
+its Free plan includes **$5 of usage per month** once you add a card:
+
+| Fly.io item | Monthly |
+| --- | ---: |
+| `shared-cpu-1x` 512 MB Machine | ~$3.69–4.30 |
+| 1 GB volume for `/data` | $0.15 |
+| 1 GB outbound traffic | ~$0.02 |
+| **Total** | **~$3.86–4.47** |
+| **Covered by Free plan credit** | **$5.00 → effectively 0 ₽** |
+
+This is the “they give you a container and that's it” model: you push the image,
+Fly keeps one Machine running 24/7 and mounts a volume. A card is required for
+the $5/month credit; without a card you only get $1 (not enough). If you exceed
+$5, normal pay-as-you-go rates apply. There is no public port — the bot only
+needs outbound IMAP/SMTP.
+
+I could not find a real **VPS** for 50 ₽/month, though. The realistic minimum
+with a permanent IPv4 is about **221–299 ₽/month**. RUVDS advertises “from 149
+₽”, but its IPv4 address is free only for the first month — after that you land
+near 219–299 ₽. A 50 ₽ VPS is not a thing in Dec 2026.
 
 | Provider | Plan | Specs | Price | Notes |
 | --- | --- | --- | --- | --- |
@@ -33,7 +51,46 @@ A 50 ₽ offer is usually:
 get capacity), a Raspberry Pi at home (0 ₽/month, electricity only), or the VPS
 you already have.
 
-## What the bot actually needs
+## Fly.io (container, effectively free)
+
+Fly.io is the closest thing to “they give you a Docker container and that's it”.
+No VPS, no inbound ports; one always-on Machine with a persistent volume.
+
+1. Change `app = "pingdesk-bot"` in [`fly.toml`](fly.toml) to a globally unique
+   name.
+2. Create the app and a 1 GB volume:
+
+```bash
+fly auth login
+fly apps create pingdesk-bot-1234
+fly volumes create pingbot_data --region fra --size 1 --app pingdesk-bot-1234
+```
+
+3. Initialize the Delta Chat account **before** the first deploy. The one-off
+   Machine mounts the same volume, runs `init`, and exits:
+
+```bash
+fly machine run --rm --app pingdesk-bot-1234 --region fra \
+  --volume pingbot_data:/data \
+  ghcr.io/amazingcodera/pingbot:latest init "DCACCOUNT:<reachable-relay>"
+```
+
+4. Deploy:
+
+```bash
+fly deploy --app pingdesk-bot-1234
+fly logs --app pingdesk-bot-1234
+```
+
+`serve` prints the securejoin link in the logs. No `http_service` is defined; the
+Machine is a worker.
+
+Cost: 512 MB Machine ~$3.69–4.30 + 1 GB volume $0.15 + traffic ≈ **$3.86–4.47**,
+covered by the Free plan's **$5/month credit** (card required). If the app grows
+beyond $5, normal usage rates apply. `fly.toml` already sets 512 MB and
+`swap_size_mb = 512`.
+
+
 
 - 1 vCPU;
 - **512 MB RAM** is enough for a bare Python process, but **1 GB is safer** with
