@@ -5,16 +5,18 @@ Russia/Germany. They change often — verify before paying.
 
 ## The honest answer about 50 ₽/month
 
-I could not find a real **VPS** for 50 ₽/month. The minimum on the Russian
-market is about **219–299 ₽/month**:
+I could not find a real **VPS** for 50 ₽/month. The realistic minimum with a
+permanent IPv4 is about **221–299 ₽/month**. RUVDS advertises “from 149 ₽”, but
+its IPv4 address is free only for the first month — after that you land near
+219–299 ₽. A 50 ₽ VPS is not a thing in Dec 2026.
 
 | Provider | Plan | Specs | Price | Notes |
 | --- | --- | --- | --- | --- |
-| **RUVDS** | Старт SSD | 1 vCPU · 512 MB · 10 GB SSD | **219 ₽/mo** | 3-day free test; cheapest real VPS |
-| **IT-GARAGE** | DEs-PROMO | 1 vCPU · 1 GB · 10 GB SSD | **221 ₽/mo** | Germany promo |
+| **RUVDS** | Старт | 1 vCPU · 512 MB · 10 GB HDD | **149 ₽/mo headline** | IPv4 is free only the first month; after that the realistic price is ~219–299 ₽ with a permanent IPv4. 3-day test |
+| **IT-GARAGE** | DEs-PROMO | 1 vCPU · 1 GB · 10 GB SSD | **221 ₽/mo** | Germany promo, IPv4 included |
 | **F3 Cloud** | DE-Promo | 1 vCPU · 1 GB · 10 GB NVMe | **229 ₽/mo** | Germany, 1-day test |
-| **FirstVDS** | Прогрев (SSD) | 1 vCPU · 1 GB · 15 GB SSD | **299 ₽/mo** | Russia, best pick for Docker |
-| **FirstVDS** | Прогрев (NVMe) | 1 vCPU · 1 GB · 15 GB NVMe | **329 ₽/mo** | Faster disk |
+| **FirstVDS** | Прогрев (SSD) | 1 vCPU · 1 GB · 15 GB SSD | **299–419 ₽/mo** | Russia, IPv4 included; price depends on the current promo |
+| **4VPS** | RU-cx01 | 1 vCPU · 1 GB · 10 GB NVMe | **590 ₽/mo** | Russia, verified on the live page |
 
 Sources: [vpsindex.ru/deshevye](https://vpsindex.ru/deshevye) and
 [vpsindex.ru/tarify](https://vpsindex.ru/tarify) (aggregator, updated

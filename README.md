@@ -153,10 +153,10 @@ Pi**. Self-host the relay only if you specifically want your own domain and full
 control.
 
 A bot-only box is tiny: 1 vCPU / 256–512 MB / a few GB disk is enough for this
-project. A real Russian VPS starts at **219–299 ₽/month** (Dec 2026); a
-**50 ₽/month VPS does not exist** — those offers are shared hosting, first-month
-promos, or yearly foreign deals. See [HOSTING.md](HOSTING.md) for verified plans
-and a 512 MB note.
+project. A real VPS with a permanent IPv4 starts at **~221–299 ₽/month**
+(Dec 2026); a **50 ₽/month VPS does not exist** — 149 ₽ headlines usually exclude
+a permanent IPv4, and 50 ₽ offers are shared hosting or first-month promos. See
+[HOSTING.md](HOSTING.md) for verified plans and a 512 MB note.
 
 ## Docker
 
